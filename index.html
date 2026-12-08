@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gerador de Certificado de Garantia</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Gerador de certificado de garantia</h1>
+  <p>Preencha os dados e gere um PDF pronto para imprimir ou enviar ao cliente.</p>
+</header>
+<main>
+  <section class="panel">
+    <h2>Dados do certificado</h2>
+    <div class="field"><label for="chassi">CHASSI DO VEÍCULO</label><input id="chassi" placeholder="Ex.: 9BW..." /></div>
+    <div class="field"><label for="cliente">PROPRIETÁRIO / CLIENTE</label><input id="cliente" placeholder="Nome do cliente" /></div>
+    <div class="field"><label for="servico">SERVIÇO EXECUTADO</label><textarea id="servico" placeholder="Descreva o serviço realizado"></textarea></div>
+    <div class="field"><label for="garantia">PERÍODO DE GARANTIA</label><input id="garantia" value="1 ANO (12 MESES)" /></div>
+    <div class="field"><label for="responsavel">RESPONSÁVEL PELO SERVIÇO</label><input id="responsavel" placeholder="Nome do responsável" /></div>
+    <div class="field"><label for="data">DATA DA APLICAÇÃO</label><input id="data" type="date" /></div>
+    <div class="field"><label for="empresa">NOME DA EMPRESA / RODAPÉ</label><input id="empresa" value="DETA - CAR WASH" /></div>
+    <div class="actions">
+      <button class="primary" id="pdf">Gerar / salvar PDF</button>
+      <button class="secondary" id="limpar" type="button">Limpar</button>
+    </div>
+    <p class="hint">Ao clicar em “Gerar / salvar PDF”, escolha “Salvar como PDF” na janela de impressão. O layout é preparado em formato A4 vertical.</p>
+  </section>
+  <section class="preview-wrap">
+    <div class="preview-head"><strong>Pré-visualização do certificado</strong><span>Atualiza enquanto você digita</span></div>
+    <article class="paper" id="certificado">
+      <div class="top">
+        <div class="brand"><div class="mark">GW</div><div class="brandname">GWM</div></div>
+        <h2 class="cert-title">Certificado<br>de garantia</h2>
+      </div>
+      <div class="details">
+        <div class="detail-line"><span class="detail-label">chassi do veículo:</span><span class="detail-value" id="p-chassi"></span></div>
+        <div class="detail-line"><span class="detail-label">proprietário(a):</span><span class="detail-value" id="p-cliente"></span></div>
+        <div class="detail-line"><span class="detail-label">serviço executado:</span><span class="detail-value" id="p-servico"></span></div>
+      </div>
+      <div class="warranty">Serviço com garantia de <span id="p-garantia">1 ANO (12 MESES)</span><br>após a aplicação</div>
+      <div class="signatures">
+        <div class="sign"><div class="sign-value" id="p-responsavel"></div><div class="sign-label">Responsável</div></div>
+        <div class="sign"><div class="sign-value" id="p-data"></div><div class="sign-label">Data da aplicação</div></div>
+      </div>
+      <div class="smallnote">Certificado de garantia do serviço realizado.</div>
+      <div class="footer" id="p-empresa">DETA - CAR WASH</div>
+    </article>
+  </section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
