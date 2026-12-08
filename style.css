@@ -25,8 +25,7 @@ button{border:0;border-radius:8px;padding:11px 14px;font-weight:700;cursor:point
 .paper{width:100%;max-width:760px;min-height:980px;margin:auto;background:#fff;border:1px solid #ddd;box-shadow:0 5px 24px #00000012;padding:65px 58px 48px;position:relative;display:flex;flex-direction:column}
 .top{display:grid;grid-template-columns:150px 1fr;gap:25px;align-items:center;margin-bottom:52px}
 .brand{text-align:center;color:#333}
-.mark{width:88px;height:88px;border:5px solid #777;border-radius:50%;margin:0 auto 10px;display:grid;place-items:center;font-size:40px;font-weight:900;letter-spacing:-5px;line-height:1}
-.brandname{font-size:29px;font-weight:900;letter-spacing:-1px}
+.logo{display:block;width:100%;max-width:150px;height:auto;margin:0 auto}
 h2.cert-title{font-size:37px;line-height:1.08;font-weight:400;color:#555;margin:0;text-transform:uppercase}
 .details{margin-left:175px;font-size:16px;line-height:2.1}
 .detail-line{display:flex;gap:8px;align-items:baseline;border-bottom:1px solid #ddd;min-height:34px}
@@ -39,7 +38,7 @@ h2.cert-title{font-size:37px;line-height:1.08;font-weight:400;color:#555;margin:
 .sign-label{font-size:11px;text-transform:uppercase;color:#555;margin-top:6px}
 .footer{margin-top:auto;text-align:center;background:#777;color:#fff;padding:13px 10px;font-size:15px;letter-spacing:2px}
 .smallnote{position:absolute;left:58px;bottom:105px;font-size:9px;color:#777;max-width:160px}
-@media(max-width:850px){main{grid-template-columns:1fr}.panel{position:static}.paper{min-height:850px;padding:40px 28px}.top{grid-template-columns:115px 1fr;gap:16px;margin-bottom:38px}.mark{width:70px;height:70px;font-size:32px}.brandname{font-size:23px}h2.cert-title{font-size:29px}.details{margin-left:0}.smallnote{left:28px;bottom:95px}}
+@media(max-width:850px){main{grid-template-columns:1fr}.panel{position:static}.paper{min-height:850px;padding:40px 28px}.top{grid-template-columns:115px 1fr;gap:16px;margin-bottom:38px}.logo{max-width:115px}h2.cert-title{font-size:29px}.details{margin-left:0}.smallnote{left:28px;bottom:95px}}
 @page{size:A4 portrait;margin:0}
 @media print{
  body{background:#fff}
@@ -48,8 +47,7 @@ h2.cert-title{font-size:37px;line-height:1.08;font-weight:400;color:#555;margin:
  .preview-wrap{border:0;border-radius:0;box-shadow:none;padding:0;overflow:visible}
  .paper{width:210mm;height:297mm;max-width:none;min-height:0;margin:0;border:0;box-shadow:none;padding:19mm 17mm 15mm;page-break-after:avoid}
  .top{grid-template-columns:40mm 1fr;gap:7mm;margin-bottom:18mm}
- .mark{width:24mm;height:24mm;font-size:11mm}
- .brandname{font-size:8mm}
+ .logo{max-width:40mm}
  h2.cert-title{font-size:10mm}
  .details{margin-left:46mm;font-size:4.2mm}
  .detail-line{min-height:9mm}
