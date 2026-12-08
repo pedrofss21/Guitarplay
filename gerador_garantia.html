@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gerador de Certificado de Garantia</title>
+<style>
+:root{--ink:#252525;--muted:#666;--line:#b8b8b8;--accent:#555}
+*{box-sizing:border-box}
+body{margin:0;background:#eef0f2;color:var(--ink);font:15px/1.45 Arial,Helvetica,sans-serif}
+header{background:#20252b;color:#fff;padding:22px max(20px,calc((100% - 1180px)/2))}
+header h1{font-size:22px;margin:0 0 5px}
+header p{margin:0;color:#d2d7dc;font-size:14px}
+main{max-width:1180px;margin:24px auto;padding:0 18px;display:grid;grid-template-columns:340px minmax(0,1fr);gap:24px;align-items:start}
+.panel,.preview-wrap{background:#fff;border:1px solid #d9dde1;border-radius:12px;box-shadow:0 3px 14px #15202b0d}
+.panel{padding:20px;position:sticky;top:16px}
+.panel h2{font-size:17px;margin:0 0 16px}
+.field{margin:0 0 13px}
+label{display:block;font-weight:700;font-size:12px;color:#4b5158;margin-bottom:5px}
+input,textarea{width:100%;border:1px solid #cbd0d5;border-radius:7px;padding:10px 11px;font:14px Arial;color:#222;background:#fff}
+textarea{min-height:76px;resize:vertical}
+input:focus,textarea:focus{outline:2px solid #a9c8e8;border-color:#538bc4}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
+button{border:0;border-radius:8px;padding:11px 14px;font-weight:700;cursor:pointer}
+.primary{background:#20252b;color:#fff;flex:1}
+.secondary{background:#e9edf1;color:#20252b}
+.hint{font-size:12px;color:#666;margin:14px 0 0}
+.preview-wrap{padding:20px;overflow:auto}
+.preview-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.preview-head strong{font-size:14px}
+.preview-head span{font-size:12px;color:#666}
+.paper{width:100%;max-width:760px;min-height:980px;margin:auto;background:#fff;border:1px solid #ddd;box-shadow:0 5px 24px #00000012;padding:65px 58px 48px;position:relative;display:flex;flex-direction:column}
+.top{display:grid;grid-template-columns:150px 1fr;gap:25px;align-items:center;margin-bottom:52px}
+.brand{text-align:center;color:#333}
+.mark{width:88px;height:88px;border:5px solid #777;border-radius:50%;margin:0 auto 10px;display:grid;place-items:center;font-size:40px;font-weight:900;letter-spacing:-5px;line-height:1}
+.brandname{font-size:29px;font-weight:900;letter-spacing:-1px}
+h2.cert-title{font-size:37px;line-height:1.08;font-weight:400;color:#555;margin:0;text-transform:uppercase}
+.details{margin-left:175px;font-size:16px;line-height:2.1}
+.detail-line{display:flex;gap:8px;align-items:baseline;border-bottom:1px solid #ddd;min-height:34px}
+.detail-label{font-size:12px;text-transform:lowercase;color:#555;white-space:nowrap}
+.detail-value{font-weight:600;overflow-wrap:anywhere}
+.warranty{text-align:center;text-transform:uppercase;font-size:15px;line-height:1.7;margin:40px 0 50px;font-weight:500}
+.signatures{display:grid;grid-template-columns:1fr 1fr;gap:34px;margin:0 0 55px;text-align:center}
+.sign{min-width:0}
+.sign-value{font-size:20px;font-family:"Segoe Script","Brush Script MT",cursive;min-height:35px;border-bottom:1px solid #777;padding:0 5px 5px;overflow-wrap:anywhere}
+.sign-label{font-size:11px;text-transform:uppercase;color:#555;margin-top:6px}
+.footer{margin-top:auto;text-align:center;background:#777;color:#fff;padding:13px 10px;font-size:15px;letter-spacing:2px}
+.smallnote{position:absolute;left:58px;bottom:105px;font-size:9px;color:#777;max-width:160px}
+@media(max-width:850px){main{grid-template-columns:1fr}.panel{position:static}.paper{min-height:850px;padding:40px 28px}.top{grid-template-columns:115px 1fr;gap:16px;margin-bottom:38px}.mark{width:70px;height:70px;font-size:32px}.brandname{font-size:23px}h2.cert-title{font-size:29px}.details{margin-left:0}.smallnote{left:28px;bottom:95px}}
+@page{size:A4 portrait;margin:0}
+@media print{
+ body{background:#fff}
+ header,.panel,.preview-head{display:none!important}
+ main{display:block;margin:0;padding:0;max-width:none}
+ .preview-wrap{border:0;border-radius:0;box-shadow:none;padding:0;overflow:visible}
+ .paper{width:210mm;height:297mm;max-width:none;min-height:0;margin:0;border:0;box-shadow:none;padding:19mm 17mm 15mm;page-break-after:avoid}
+ .top{grid-template-columns:40mm 1fr;gap:7mm;margin-bottom:18mm}
+ .mark{width:24mm;height:24mm;font-size:11mm}
+ .brandname{font-size:8mm}
+ h2.cert-title{font-size:10mm}
+ .details{margin-left:46mm;font-size:4.2mm}
+ .detail-line{min-height:9mm}
+ .detail-label{font-size:3.2mm}
+ .warranty{font-size:4mm;margin:14mm 0 18mm}
+ .signatures{gap:12mm;margin-bottom:18mm}
+ .sign-value{font-size:6mm;min-height:10mm}
+ .sign-label{font-size:3mm}
+ .footer{font-size:4mm;padding:4mm;letter-spacing:1mm}
+ .smallnote{left:17mm;bottom:32mm;font-size:2.3mm}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>Gerador de certificado de garantia</h1>
+  <p>Preencha os dados e gere um PDF pronto para imprimir ou enviar ao cliente.</p>
+</header>
+<main>
+  <section class="panel">
+    <h2>Dados do certificado</h2>
+    <div class="field"><label for="chassi">CHASSI DO VEÍCULO</label><input id="chassi" placeholder="Ex.: 9BW..." /></div>
+    <div class="field"><label for="cliente">PROPRIETÁRIO / CLIENTE</label><input id="cliente" placeholder="Nome do cliente" /></div>
+    <div class="field"><label for="servico">SERVIÇO EXECUTADO</label><textarea id="servico" placeholder="Descreva o serviço realizado"></textarea></div>
+    <div class="field"><label for="garantia">PERÍODO DE GARANTIA</label><input id="garantia" value="1 ANO (12 MESES)" /></div>
+    <div class="field"><label for="responsavel">RESPONSÁVEL PELO SERVIÇO</label><input id="responsavel" placeholder="Nome do responsável" /></div>
+    <div class="field"><label for="data">DATA DA APLICAÇÃO</label><input id="data" type="date" /></div>
+    <div class="field"><label for="empresa">NOME DA EMPRESA / RODAPÉ</label><input id="empresa" value="DETA - CAR WASH" /></div>
+    <div class="actions">
+      <button class="primary" id="pdf">Gerar / salvar PDF</button>
+      <button class="secondary" id="limpar" type="button">Limpar</button>
+    </div>
+    <p class="hint">Ao clicar em “Gerar / salvar PDF”, escolha “Salvar como PDF” na janela de impressão. O layout é preparado em formato A4 vertical.</p>
+  </section>
+  <section class="preview-wrap">
+    <div class="preview-head"><strong>Pré-visualização do certificado</strong><span>Atualiza enquanto você digita</span></div>
+    <article class="paper" id="certificado">
+      <div class="top">
+        <div class="brand"><div class="mark">GW</div><div class="brandname">GWM</div></div>
+        <h2 class="cert-title">Certificado<br>de garantia</h2>
+      </div>
+      <div class="details">
+        <div class="detail-line"><span class="detail-label">chassi do veículo:</span><span class="detail-value" id="p-chassi"></span></div>
+        <div class="detail-line"><span class="detail-label">proprietário(a):</span><span class="detail-value" id="p-cliente"></span></div>
+        <div class="detail-line"><span class="detail-label">serviço executado:</span><span class="detail-value" id="p-servico"></span></div>
+      </div>
+      <div class="warranty">Serviço com garantia de <span id="p-garantia">1 ANO (12 MESES)</span><br>após a aplicação</div>
+      <div class="signatures">
+        <div class="sign"><div class="sign-value" id="p-responsavel"></div><div class="sign-label">Responsável</div></div>
+        <div class="sign"><div class="sign-value" id="p-data"></div><div class="sign-label">Data da aplicação</div></div>
+      </div>
+      <div class="smallnote">Certificado de garantia do serviço realizado.</div>
+      <div class="footer" id="p-empresa">DETA - CAR WASH</div>
+    </article>
+  </section>
+</main>
+<script>
+const fields = ["chassi","cliente","servico","garantia","responsavel","data","empresa"];
+const $ = id => document.getElementById(id);
+function formatDate(v){
+  if(!v) return "";
+  const [y,m,d]=v.split("-");
+  return `${d}/${m}/${y.slice(-2)}`;
+}
+function update(){
+  $("p-chassi").textContent=$("chassi").value;
+  $("p-cliente").textContent=$("cliente").value;
+  $("p-servico").textContent=$("servico").value;
+  $("p-garantia").textContent=$("garantia").value || "________";
+  $("p-responsavel").textContent=$("responsavel").value;
+  $("p-data").textContent=formatDate($("data").value);
+  $("p-empresa").textContent=$("empresa").value;
+}
+fields.forEach(id=>$(id).addEventListener("input",update));
+$("pdf").addEventListener("click",()=>{update();window.print();});
+$("limpar").addEventListener("click",()=>{
+  fields.forEach(id=>{if(id==="garantia")$(id).value="1 ANO (12 MESES)";else if(id==="empresa")$(id).value="DETA - CAR WASH";else $(id).value="";});
+  update();
+});
+$("data").value=new Date().toLocaleDateString("en-CA");
+update();
+</script>
+</body>
+</html>
